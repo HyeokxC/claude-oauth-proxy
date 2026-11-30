@@ -151,7 +151,7 @@ func TestProtocolBody_preservesUserContent_whenUserTextContainsCatalogMarkers(t 
 }
 
 func TestProtocolBody_addsNativeBlocks_whenModelIsFable(t *testing.T) {
-	for _, model := range []string{"claude-fable-5-2", "claude-fable-5-1"} {
+	for _, model := range []string{"claude-fable-5-2", "claude-fable-5-1", "claude-haiku-5-5"} {
 		t.Run(model, func(t *testing.T) {
 			// Given: a Fable request, which upstream rejects without native system blocks.
 			input := `{"model":"` + model + `","system":"caller instruction","messages":[{"role":"user","content":"OK"}]}`

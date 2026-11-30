@@ -143,10 +143,10 @@ func TransformRequestBody(body []byte) []byte {
 	return result
 }
 
-// Fable models answer a bare 429 unless the body carries the native billing/identity blocks.
+// Fable and Haiku models answer a bare 429 unless the body carries the native billing/identity blocks.
 func usesNativeSystemBlocks(model any) bool {
 	name, _ := model.(string)
-	return name == "claude-opus-5-5" || strings.HasPrefix(name, "claude-fable-")
+	return name == "claude-opus-5-5" || strings.HasPrefix(name, "claude-fable-") || strings.HasPrefix(name, "claude-haiku-")
 }
 
 func transformMessageContent(message map[string]any) {
